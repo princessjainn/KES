@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "VibeAudit GitHub Companion",
+  "description": "Scans GitHub repositories and shows GO/NO-GO readiness with report access.",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "VibeAudit"
+  },
+  "host_permissions": [
+    "https://github.com/*",
+    "https://api.github.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
