@@ -1,73 +1,134 @@
-# Welcome to your Lovable project
+# VibeAudit Prototype
 
-## Project info
+VibeAudit is a prototype release-readiness platform for repositories.
+It currently ships as:
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+- A React web app (dashboard, scan hub, editor surface, auth screens)
+- A Chrome extension that detects GitHub repositories and sends scan context to the dashboard
 
-## How can I edit this code?
+The core output is a production verdict:
 
-There are several ways of editing your application.
+- `GO` when repository hygiene and risk checks pass threshold
+- `NO-GO` when critical gaps are detected
 
-**Use Lovable**
+## Prototype Scope
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+This prototype focuses on repository-level signal quality and UX flow, not full enterprise-grade security scanning.
 
-Changes made via Lovable will be committed automatically to this repo.
+Current implemented checks include examples such as:
 
-**Use your preferred IDE**
+- Presence/absence of CI workflow
+- Test config detection
+- License and security policy presence
+- Dependabot/code quality config presence
+- Potential committed `.env` detection
+- Simulated security/dependency/compliance findings for demo mode
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Product Surfaces
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 1) Web App
 
-Follow these steps:
+Main app routes:
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- `/` Landing page
+- `/signup` Sign-up screen
+- `/signin` Sign-in screen
+- `/repo-scans` Repository scan hub
+- `/dashboard` Mission control dashboard
+- `/editor` Editor integration view
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Primary dashboard capabilities:
 
-# Step 3: Install the necessary dependencies.
-npm i
+- Trigger audit run
+- Visualize scan progress
+- Show readiness score and `GO/NO-GO` verdict
+- Display issue list, category breakdown, and chart surfaces
+- Persist repository scan history in local storage control center
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## 2) Chrome Extension
+
+Extension behavior:
+
+- Detects GitHub repository pages (`https://github.com/*`)
+- Calls GitHub API to inspect repository metadata/tree
+- Displays quick verdict status on-page
+- Links users to dashboard report view
+
+Default dashboard destination opened by extension:
+
+- `http://localhost:8080/dashboard`
+
+To change this, edit `DASHBOARD_URL` in `chrome-extension/content.js`.
+
+## Tech Stack
+
+- React 18 + TypeScript
+- Vite 5
+- Tailwind CSS
+- shadcn/ui + Radix UI primitives
+- Framer Motion
+- React Router DOM
+- TanStack Query
+- Recharts
+- Vitest + Testing Library
+
+## Local Setup
+
+Prerequisites:
+
+- Node.js 18+
+- npm
+
+Install and run:
+
+```bash
+git clone https://github.com/princessjainn/KES.git
+cd KES
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Default dev app URL:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `http://localhost:8080`
 
-**Use GitHub Codespaces**
+## Available Scripts
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- `npm run dev` Start Vite dev server
+- `npm run build` Production build
+- `npm run build:dev` Development-mode build
+- `npm run preview` Preview production build
+- `npm run lint` Run ESLint
+- `npm run test` Run test suite once
+- `npm run test:watch` Run tests in watch mode
 
-## What technologies are used for this project?
+## Load Chrome Extension (Prototype)
 
-This project is built with:
+1. Open `chrome://extensions`
+2. Enable `Developer mode`
+3. Click `Load unpacked`
+4. Select folder `chrome-extension`
+5. Reload extension after updates
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Prototype Data Flow
 
-## How can I deploy this project?
+1. User opens GitHub repo page
+2. Extension gathers repository metadata/tree signals
+3. Scan signals are converted to score + findings
+4. Verdict is generated (`GO` or `NO-GO`)
+5. Dashboard surfaces latest scan summary and issue insights
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Current Limitations
 
-## Can I connect a custom domain to my Lovable project?
+- GitHub API calls are unauthenticated in prototype mode and can hit rate limits
+- Some checks are heuristic and not a full static analysis engine
+- VS Code and CLI integrations are visible in UI but currently marked pending
+- Data persistence is local-storage based, not backed by a server database
 
-Yes, you can!
+## Suggested Next Prototype Milestones
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Add authenticated GitHub API support (token flow + increased rate limits)
+- Add backend persistence for scan history and team workspaces
+- Expand policy packs (OWASP, SOC2, internal release gates)
+- Add true code-level scanning (SAST/secret scanning depth)
+- Complete VS Code and CLI integration pipelines
